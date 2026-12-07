@@ -25,7 +25,7 @@ body{padding-bottom:84px}
 .bulle p{margin:0 0 8px;color:#01282b}
 .bouton-vente{display:inline-block;background:#d9534f;color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px;min-height:44px;box-sizing:border-box}
 .infobulle{display:none}
-@media (hover:hover){.carte-cohorte:hover .infobulle{display:block;position:absolute;left:12px;right:12px;top:118px;z-index:5}
+@media (hover:hover){.carte-cohorte:hover .infobulle{display:block;position:absolute;left:12px;right:12px;bottom:70px;z-index:5}
  .carte-cohorte:hover .infobulle .bulle{margin:0}}
 .carte-membre{border:1.5px solid #01282b}
 .action-cohorte{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;background:#01282b;color:#f2f0eb;font-weight:600;text-decoration:none;min-height:44px;box-sizing:border-box}
@@ -56,3 +56,21 @@ body{padding-bottom:84px}
 .res-groupe li a small{display:block;color:#4f6162;margin-top:2px}
 .res-groupe li a.res-verrou{background:#e9e6e0;border-style:dashed}
 @media (max-width:600px){.bandeau nav.onglets > a{font-size:.6875rem;padding-inline:.05rem}}
+
+/* la partie gratuite d'un cahier : en couleur, lisible ; la partie verrouillée : grise */
+.question-gratuite{background:#fcfcfa;border:1px solid #d9d4cd;border-left:4px solid #d9534f;border-radius:10px;padding:10px 12px;margin:10px 0;color:#01282b}
+.question-gratuite p{margin:0 0 6px;color:#01282b}
+.question-gratuite ul{margin:4px 0 0;padding-left:1.1rem}
+.question-gratuite li{margin-bottom:3px}
+.question-gratuite .detail{text-transform:uppercase;letter-spacing:.04em;font-size:.7rem;font-weight:700;color:#d9534f}
+.carte-membre .question-gratuite{border-left-color:#01282b}
+.dans-le-cahier{margin:6px 0 12px}
+.dans-le-cahier .detail{margin:0 0 4px;font-weight:600}
+.dans-le-cahier ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.dans-le-cahier li{display:flex;gap:8px;align-items:flex-start;color:#6b7676;font-size:.92rem}
+.carte-membre .dans-le-cahier li{color:#01282b}
+.dans-le-cahier .glyphe{width:14px;height:14px;flex:0 0 14px;margin-top:3px}
+.carte-ajout{border:1.5px solid #8fb5ad}
+.etiquette-ajout{display:inline-block;background:#dfeae7;color:#01282b;border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:600}
+.question-gratuite ul{font-size:.9rem;line-height:1.4}
+.grille-cartes{align-items:start}
