@@ -74,3 +74,6 @@ body{padding-bottom:84px}
 .etiquette-ajout{display:inline-block;background:#dfeae7;color:#01282b;border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:600}
 .question-gratuite ul{font-size:.9rem;line-height:1.4}
 .grille-cartes{align-items:start}
+.temoignage{margin:14px 0;padding:10px 14px;border-left:3px solid #d9534f;background:#f7f5f1;border-radius:0 10px 10px 0}
+.temoignage p{margin:0 0 4px;font-style:italic;color:#01282b}
+.temoignage footer{font-size:.85rem;color:#4f6162}
