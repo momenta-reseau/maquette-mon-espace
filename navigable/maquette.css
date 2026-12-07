@@ -77,3 +77,6 @@ body{padding-bottom:84px}
 .temoignage{margin:14px 0;padding:10px 14px;border-left:3px solid #d9534f;background:#f7f5f1;border-radius:0 10px 10px 0}
 .temoignage p{margin:0 0 4px;font-style:italic;color:#01282b}
 .temoignage footer{font-size:.85rem;color:#4f6162}
+#outil{scroll-margin-top:16px}
+.survol-force .infobulle{display:block;position:absolute;left:12px;right:12px;bottom:70px;z-index:5}
+.survol-force .infobulle .bulle{margin:0}
