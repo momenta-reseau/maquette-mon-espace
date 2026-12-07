@@ -1,0 +1,58 @@
+/* Maquette navigable : ajouts au style du Village. */
+.maquette-bandeau{background:#d9534f;color:#fff;font:600 13px/1.3 Montserrat,sans-serif;text-align:center;padding:6px 10px}
+.maquette-bandeau a{color:#fff}
+body{padding-bottom:84px}
+/* onglets verrouillés */
+.bandeau nav.onglets > a.verrou{color:#8fa3a1}
+.bandeau nav.onglets > a.verrou .glyphe{width:15px;height:15px;flex-basis:15px;opacity:.8}
+.bandeau nav.onglets > a.verrou.actif{background:#5a6f70;color:#f2f0eb}
+/* bascule entre les deux vues */
+.bascule{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:#fcfcfa;border:1px solid #d9d4cd;box-shadow:0 8px 24px rgba(1,40,43,.22);font:600 13px/1.2 Montserrat,sans-serif;white-space:nowrap;max-width:calc(100vw - 16px)}
+.bascule-titre{padding:0 6px 0 10px;color:#4f6162;font-weight:500}
+.bascule a,.bascule .choisi{padding:9px 12px;border-radius:999px;text-decoration:none;color:#01282b}
+.bascule .choisi{background:#01282b;color:#f2f0eb}
+@media (max-width:430px){.bascule-titre{display:none}}
+/* cartes des outils de cohorte */
+.carte-cohorte{position:relative;background:#e9e6e0;border:1.5px dashed #9aa5a4}
+.carte-cohorte .tete-carte h3,.carte-cohorte > p{color:#5f6b6b}
+.carte-cohorte .signe-carte,.carte-membre .signe-carte{background:#01282b;color:#f2f0eb}
+.etiquette-cohorte{display:inline-block;background:#01282b;color:#f2f0eb;border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:600}
+.etiquette-ta-cohorte{display:inline-block;background:#dfeae7;color:#01282b;border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:600}
+.debloquer > summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;background:#01282b;color:#f2f0eb;font-weight:600;min-height:44px}
+.debloquer > summary::-webkit-details-marker{display:none}
+.debloquer > summary .glyphe,.action-cohorte .glyphe{width:18px;height:18px}
+.bulle{margin-top:10px;background:#fcfcfa;border:1px solid #d9d4cd;border-radius:12px;padding:12px 14px;color:#01282b;box-shadow:0 6px 18px rgba(1,40,43,.12)}
+.bulle p{margin:0 0 8px;color:#01282b}
+.bouton-vente{display:inline-block;background:#d9534f;color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px;min-height:44px;box-sizing:border-box}
+.infobulle{display:none}
+@media (hover:hover){.carte-cohorte:hover .infobulle{display:block;position:absolute;left:12px;right:12px;top:118px;z-index:5}
+ .carte-cohorte:hover .infobulle .bulle{margin:0}}
+.carte-membre{border:1.5px solid #01282b}
+.action-cohorte{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;background:#01282b;color:#f2f0eb;font-weight:600;text-decoration:none;min-height:44px;box-sizing:border-box}
+/* pages verrouillées */
+.titre-verrou{display:flex;align-items:center;gap:10px;color:#5f6b6b}
+.titre-verrou .glyphe{width:26px;height:26px}
+.apercu-flou{display:grid;gap:12px;margin:12px 0 20px;filter:blur(2px);opacity:.55}
+.apercu-flou div{height:64px;border-radius:12px;background:#dcd7cf}
+.apercu-flou .court{height:28px;width:60%}
+.carte-verrou{padding:18px 20px}
+.carte-verrou .grand{font-size:1.1rem;font-weight:600;color:#01282b}
+.gestes-verrou{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:6px}
+.lien-retour{color:#01282b;font-weight:600}
+/* écrans de cohorte représentés */
+.faux-ecran{border:1.5px dashed #9aa5a4;border-radius:14px;padding:14px 16px;margin:12px 0 20px;background:#f7f5f1}
+.faux-ecran p{margin:0 0 6px}
+.faux-ecran .apercu-flou{margin-bottom:0}
+.note-maquette{background:#dfeae7;border-radius:10px;padding:10px 14px;font-size:.95rem}
+.encart-ressources{padding:18px 20px}
+.encart-ressources h2{display:flex;align-items:center;gap:8px;margin-top:0}
+.encart-ressources h2 .glyphe{width:22px;height:22px}
+.encart-ressources form{display:flex;gap:8px;margin:10px 0}
+.encart-ressources input{flex:1;min-height:44px;padding:0 12px;border:1.5px solid #8b8177;border-radius:10px;font:inherit;background:#fcfcfa}
+/* résultats de la recherche de la maquette */
+.res-groupe{margin:18px 0}
+.res-groupe ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.res-groupe li a{display:block;padding:12px 14px;border-radius:12px;background:#fcfcfa;border:1px solid #d9d4cd;color:#01282b;text-decoration:none}
+.res-groupe li a small{display:block;color:#4f6162;margin-top:2px}
+.res-groupe li a.res-verrou{background:#e9e6e0;border-style:dashed}
+@media (max-width:600px){.bandeau nav.onglets > a{font-size:.6875rem;padding-inline:.05rem}}

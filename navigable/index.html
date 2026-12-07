@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mon Espace · maquette navigable</title>
+<style>
+@font-face { font-family: Montserrat; src: url('polices/montserrat.woff2') format('woff2'); font-weight: 100 900; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f2f0eb; color: #01282b; font: 400 16px/1.6 Montserrat, system-ui, sans-serif; }
+.page { max-width: 54rem; margin: 0 auto; padding: 2rem 16px 4rem; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.1; margin: 0 0 .75rem; letter-spacing: -.02em; }
+h2 { font-size: 1.3rem; margin: 2rem 0 .6rem; }
+p, li { max-width: 68ch; }
+.avis { background: #d9534f; color: #fff; border-radius: 10px; padding: .75rem 1rem; font-weight: 600; }
+.portes { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.porte { display: block; padding: 1.25rem 1.4rem; border-radius: 14px; text-decoration: none; color: inherit; border: 1.5px solid #01282b; background: #fcfcfa; }
+.porte.sombre { background: #01282b; color: #f2f0eb; }
+.porte strong { display: block; font-size: 1.15rem; margin-bottom: .35rem; }
+.porte span { font-size: .95rem; }
+.porte:hover strong { text-decoration: underline; }
+ul { padding-left: 1.2rem; }
+li { margin-bottom: .45rem; }
+.note { font-size: .9rem; color: #4f6162; }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Mon Espace, à naviguer</h1>
+  <p class="avis">Maquette temporaire, pour discussion à l’interne. Les ressources sont les vraies fiches publiées dans le Village. Rien n’y est enregistré : les boutons Garder, J’aime et les formulaires ne font rien.</p>
+
+  <p>Mon Espace devient une seule application avec cinq onglets. Ressources est ouvert à toutes. Les quatre onglets de la cohorte sont visibles, mais verrouillés pour une femme qui n’est pas inscrite.</p>
+
+  <div class="portes">
+    <a class="porte" href="public/index.html"><strong>Entrer comme une femme du public</strong><span>Elle arrive sur les ressources. Ma cohorte, Horaire, Journal et Quatuor portent un cadenas.</span></a>
+    <a class="porte sombre" href="membre/index.html"><strong>Entrer comme une participante</strong><span>Elle arrive directement sur l’accueil de sa cohorte. Les ressources sont dans l’onglet Ressources.</span></a>
+  </div>
+
+  <p>En bas de chaque écran, un sélecteur permet de passer d’une vue à l’autre sur la même page.</p>
+
+  <h2>Quoi essayer</h2>
+  <ul>
+    <li>Comme femme du public, touche l’onglet Journal : il explique ce qu’on y trouve et mène à l’inscription.</li>
+    <li>Cherche « retour au travail », ou ouvre la catégorie « Le travail et la carrière » : le cahier d’un atelier de la cohorte apparaît, grisé. Sur un ordinateur, passe la souris dessus ; sur un téléphone, touche « Débloquer cet outil ».</li>
+    <li>Passe à la vue participante sur la même page : le cadenas disparaît et le cahier s’ouvre.</li>
+    <li>Comme participante, regarde l’accueil : la recherche des ressources y est aussi, dans l’encadré « Pour alléger ton quotidien ».</li>
+  </ul>
+
+  <h2>Ce que la maquette ne montre pas</h2>
+  <ul>
+    <li>Les écrans Accueil, Horaire, Journal et Quatuor de la cohorte sont représentés par des cadres pointillés. Ce sont les écrans actuels de Mon Espace, qui ne changeraient pas.</li>
+    <li>La recherche de la maquette est approximative. La vraie, celle du Village, comprend les synonymes que l’équipe a entrés.</li>
+    <li>Dans le vrai produit, une participante qui ouvre l’adresse publique serait envoyée directement sur l’accueil de sa cohorte.</li>
+  </ul>
+  <p class="note">La première maquette, avec les écrans côte à côte, reste <a href="../index.html">ici</a>.</p>
+</main>
+</body>
+</html>
