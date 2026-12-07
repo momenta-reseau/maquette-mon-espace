@@ -16,8 +16,10 @@
 .bulle p{margin:0 0 8px;color:#01282b}
 .bulle .bouton-vente{display:inline-block;background:#d9534f;color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px;min-height:44px;box-sizing:border-box}
 .infobulle{display:none}
-@media (hover:hover){.carte-cohorte:hover .infobulle{display:block;position:absolute;left:12px;right:12px;bottom:calc(100% - 8px);z-index:5}
+@media (hover:hover){.carte-cohorte:hover .infobulle{display:block;position:absolute;left:12px;right:12px;top:118px;z-index:5}
  .carte-cohorte:hover .infobulle .bulle{margin:0}}
+.survol-force .infobulle{display:block;position:absolute;left:12px;right:12px;top:118px;z-index:5}
+.survol-force .infobulle .bulle{margin:0}
 .carte-membre{border:1.5px solid #01282b}
 .action-cohorte{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;background:#01282b;color:#f2f0eb;font-weight:600;text-decoration:none;min-height:44px;box-sizing:border-box}
 .action-cohorte .glyphe{width:18px;height:18px}

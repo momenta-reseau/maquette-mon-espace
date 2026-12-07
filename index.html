@@ -27,6 +27,16 @@ figcaption a { color: var(--encre); }
 ul { max-width: 68ch; padding-left: 1.2rem; }
 li { margin-bottom: .4rem; }
 .note { font-size: .875rem; color: var(--douce); }
+.navigateur { border: 1px solid #c9c3bb; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 10px 30px rgba(1,40,43,.14); width: 100%; max-width: 1024px; }
+.barre-nav { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: #e6e2dc; }
+.barre-nav span { width: 11px; height: 11px; border-radius: 50%; background: #c9c3bb; }
+.barre-nav em { margin-left: 12px; font-style: normal; font-size: .8rem; color: var(--douce); background: #f6f4f0; border-radius: 6px; padding: 2px 10px; }
+.ecran-large { position: relative; width: 100%; aspect-ratio: 1280 / 760; overflow: hidden; }
+.ecran-large iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 760px; border: 0; transform-origin: 0 0; }
+.ecran-large.haut { aspect-ratio: 1280 / 1040; }
+.ecran-large.haut iframe { height: 1040px; }
+.ordis { display: grid; gap: 2.5rem; margin-top: 1rem; }
+.ordis figcaption { max-width: 68ch; }
 </style>
 </head>
 <body>
@@ -69,6 +79,27 @@ li { margin-bottom: .4rem; }
       <figcaption><strong>6. « Ma cohorte »</strong>Le bouton mène au Mon Espace que les participantes connaissent déjà : journal, cahiers, quatuor, rediffusions. Il reste un programme à part, avec sa propre adresse. <a href="cohorte.html" target="_blank">Ouvrir en grand</a></figcaption>
     </figure>
   </div>
+
+  <h2>Sur un ordinateur</h2>
+  <p>Mon Espace sera aussi consulté sur un ordinateur. Les cartes se placent alors en trois colonnes, et la bulle du cadenas s’ouvre dès que la souris passe sur la carte, sans clic.</p>
+  <div class="ordis">
+    <figure>
+      <div class="navigateur"><div class="barre-nav"><span></span><span></span><span></span><em>Mon Espace · accueil</em></div>
+        <div class="ecran-large"><iframe src="accueil.html" title="Accueil sur ordinateur" loading="lazy"></iframe></div></div>
+      <figcaption><strong>7. L’accueil sur ordinateur</strong>La recherche, les neuf catégories, et le bouton « Ma cohorte » à droite de l’en-tête. <a href="accueil.html" target="_blank">Ouvrir en grand</a></figcaption>
+    </figure>
+    <figure>
+      <div class="navigateur"><div class="barre-nav"><span></span><span></span><span></span><em>Mon Espace · retour au travail</em></div>
+        <div class="ecran-large"><iframe src="retour-survol.html" title="Bulle au survol sur ordinateur" loading="lazy"></iframe></div></div>
+      <figcaption><strong>8. La bulle au survol</strong>La souris passe sur l’outil verrouillé, et la bulle s’ouvre sur la carte avec le bouton « S’inscrire à la cohorte ». Ici, elle est figée ouverte pour qu’on la voie. Dans « Ouvrir en grand », passe la souris sur la carte grisée pour la voir apparaître et disparaître. <a href="retour.html" target="_blank">Ouvrir en grand</a></figcaption>
+    </figure>
+    <figure>
+      <div class="navigateur"><div class="barre-nav"><span></span><span></span><span></span><em>Mon Espace · vue d’une participante</em></div>
+        <div class="ecran-large"><iframe src="retour-membre.html" title="Vue d’une participante sur ordinateur" loading="lazy"></iframe></div></div>
+      <figcaption><strong>9. La vue d’une participante</strong>Le même écran, sans cadenas : l’outil porte « De ta cohorte » et s’ouvre dans son espace privé. <a href="retour-membre.html" target="_blank">Ouvrir en grand</a></figcaption>
+    </figure>
+  </div>
+<script src="echelle.js"></script>
 
   <h2>Ce qui est déjà décidé</h2>
   <ul>
