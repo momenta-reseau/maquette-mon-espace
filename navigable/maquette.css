@@ -463,3 +463,22 @@ main h1,.fv-corps h1,.une-texte h3,.porte h1{font-family:'Baga',Georgia,serif;fo
 .pastilles-choix .pastille.choisie{background:#01282b!important;color:#f2f0eb!important}
 @media (min-width:840px){.pastilles-choix .grille-pastilles{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}}
 .bouton-vente{display:inline-flex!important;align-items:center;justify-content:center}
+
+/* saisie semi-automatique : la liste s'ouvre sous le champ */
+.sg-boite{position:relative}
+.suggestions{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;margin:0;padding:6px;list-style:none;background:#fcfcfa;border:1px solid #ded9d4;border-radius:14px;max-height:min(70vh,440px);overflow-y:auto;text-align:left}
+.suggestions[hidden]{display:none}
+.sg-groupe{padding:8px 10px 4px;font-size:.75rem;font-weight:600;letter-spacing:.02em;color:#526465}
+.sg-option{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 10px;border-radius:10px;cursor:pointer;color:#01282b;font-weight:400}
+.sg-option[aria-selected=true],.sg-option:hover{background:#e6e3de}
+.sg-option b{font-weight:700}
+.sg-vig{flex:0 0 32px;width:32px;height:32px;border-radius:8px;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;background:#f2f0eb;color:#526465}
+.sg-vig img{width:100%;height:100%;object-fit:cover}
+.sg-vig svg{width:18px;height:18px}
+.sg-m{background:#01282b;color:#f2f0eb}.sg-m svg{width:20px;height:20px}
+.sg-texte{flex:1 1 auto;min-width:0;display:grid;line-height:1.3}
+.sg-meta{font-size:.8rem;color:#526465;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg-meta svg{width:13px;height:13px;flex:0 0 13px}
+.sg-type{flex:0 0 auto;font-size:.75rem;color:#526465}
+.sg-fin{border-top:1px solid #e6e3de;border-radius:0 0 10px 10px;margin-top:4px}
+.barre-recherche.sg-boite{position:relative}

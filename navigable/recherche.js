@@ -40,8 +40,8 @@
       mots.forEach(function (m) { if (t.indexOf(m) >= 0) score += 3; else if (x.indexOf(m) >= 0) score += 1; });
       return { f: f, score: score };
     }).filter(function (r) { return r.score > 0; }).sort(function (a, b) { return b.score - a.score; });
-    var besoins = trouves.filter(function (r) { return r.f.s === 'besoin'; }).slice(0, 4);
-    var fiches = trouves.filter(function (r) { return r.f.s !== 'besoin'; }).slice(0, 12);
+    var besoins = trouves.filter(function (r) { return r.f.s === 'besoin' || r.f.s === 'categorie'; }).slice(0, 4);
+    var fiches = trouves.filter(function (r) { return r.f.s === 'fiche' || r.f.s === 'outil'; }).slice(0, 12);
     // au plus un cahier de la cohorte, jamais en premier
     var outil = fiches.filter(function (r) { return r.f.s === 'outil'; })[0];
     fiches = fiches.filter(function (r) { return r.f.s !== 'outil'; });
