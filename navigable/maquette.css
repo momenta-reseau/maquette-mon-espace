@@ -393,3 +393,37 @@ main h1,.fv-corps h1,.une-texte h3,.porte h1{font-family:'Baga',Georgia,serif;fo
 .maquette-bandeau{background:#ded9d4;color:#01282b}.maquette-bandeau a{color:#01282b}
 /* La question d'accueil est une invite, pas un titre de marque : Montserrat */
 .accueil-v2 .entree h1,main h1.question{font-family:'Montserrat',system-ui,sans-serif;font-weight:700;letter-spacing:0;line-height:1.2}
+
+/* ======== La coquille du vrai Mon Espace (relevée sur le code de production) ======== */
+.logo-rangee{display:flex;align-items:center;gap:.4rem}
+.logo-beta{display:inline-flex;align-items:center;height:.95rem;padding:0 .34rem;border-radius:.3rem;background:#0b6a6e;color:#f2f0eb;font:700 .58rem/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+/* la pastille du compte */
+.compte-menu{order:2;margin-left:auto;align-self:center;position:relative}
+.compte-menu > summary{list-style:none;display:flex;align-items:center;gap:4px;cursor:pointer;min-height:44px;padding:0 4px}
+.compte-menu > summary::-webkit-details-marker{display:none}
+.pastille-compte{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:100px;background:#f2f0eb;color:#01282b;font-weight:600;font-size:.9375rem}
+.compte-menu .chevron{color:#f2f0eb;transform:rotate(90deg);font-size:1.1rem}
+.compte-panneau{position:absolute;right:-12px;top:calc(100% + 6px);z-index:20;min-width:240px;background:#fcfcfa;border:1px solid #ded9d4;border-radius:12px;padding:14px;display:grid;gap:4px}
+.compte-panneau a{color:#01282b;padding:8px 4px;text-decoration:underline;text-underline-offset:3px}
+.compte-identite{margin:0 0 6px;display:grid}.compte-nom{font-weight:700;color:#01282b}.compte-cohorte{font-size:.85rem;color:#526465}
+/* les onglets : la taille du vrai Mon Espace (15 à 17 px), un peu réduite pour cinq */
+.bandeau nav.onglets > a{font-size:clamp(.72rem,3vw,1rem)!important}
+@media (min-width:840px){
+  .bandeau .tete{flex-wrap:nowrap;align-items:flex-end;padding:.6rem 0 0!important;gap:0 18px}
+  .bandeau .tete .logo{align-self:center;padding-bottom:.6rem;flex:0 0 auto}
+  .bandeau .tete nav.onglets{order:2!important;flex:1 1 auto;margin:0!important}
+  .bandeau nav.onglets > a{flex-direction:row!important;gap:.4rem!important;min-height:48px;font-size:1rem!important;padding:0 .6rem!important}
+  .btn-connexion,.compte-menu{order:3!important;align-self:center;padding-bottom:.6rem;margin-left:0}
+  .bandeau .tete .sous-titre-bandeau{display:none}
+}
+/* le pied de page : le bandeau vert nuit du vrai Mon Espace */
+.pied-signature{background:#01282b;margin-top:48px;padding:1.4rem 16px calc(1.1rem + env(safe-area-inset-bottom));text-align:center;display:grid;gap:10px}
+.pied-liens{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px}
+.pied-liens a{color:#f2f0eb;opacity:.85;font-size:.85rem;padding:6px 0}
+.pied-mention{margin:0;font-size:.8rem;color:#f2f0eb;opacity:.6}
+/* les boutons : des pilules en graisse normale, comme dans le vrai Mon Espace */
+.bouton,.bouton-vente,.btn-une,.fv-principal,.fv-second,.action-carte,.action-cohorte,.debloquer > summary,.porte-bouton,.porte-secondaire,.coh-entrer,.btn-connexion,.accueil-v2 .entree .bouton,.bouton-like{border-radius:999px!important;font-weight:400!important}
+/* la pastille du compte reste sur la ligne du logo ; les onglets prennent la ligne d'en dessous */
+.bandeau .tete nav.onglets{order:3}
+.bandeau .tete .compte-menu{order:2}
+@media (min-width:840px){.bandeau nav.onglets > a{flex:1 1 auto!important;white-space:nowrap}}

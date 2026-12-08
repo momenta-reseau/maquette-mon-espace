@@ -3,51 +3,185 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Le bandeau est en vert nuit : sans ce changement, la barre d'état de
+     l'iPhone reste crème au-dessus et la jointure se voit. Dans l'application
+     installée, c'est la première chose qu'elle voit.
+     🔄 2026-08-28 : la valeur n'est plus recopiée. Le manifeste disait crème
+     pendant que cette balise disait vert nuit, donc la même application
+     montrait deux barres d'état selon la porte d'entrée. -->
 <meta name="theme-color" content="#01282b">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="Ton parcours Essentielle.">
-<meta property="og:site_name" content="Mon Espace Momenta">
-<meta property="og:title" content="Comment ça marche · Mon Espace Momenta">
-<meta property="og:description" content="Ton parcours Essentielle.">
-<meta property="og:type" content="website">
-<title>Journal · Mon Espace Momenta</title>
-
-
-
-
-<meta name="apple-mobile-web-app-title" content="Mon Espace Momenta">
-<link rel="stylesheet" href="../feuille.css">
-
-<link rel="stylesheet" href="../maquette.css"><meta name="robots" content="noindex, nofollow"></head>
+<title>Mon journal</title>
+<!-- 🔴 Aucune requête de police vers un tiers. Les trois fichiers sont servis
+     par l'espace ; le préchargement vise le romain, seul nécessaire au premier
+     rendu de toutes les pages. Voir le module des polices. -->
+<link rel="preload" href="#" as="font" type="font/woff2" crossorigin>
+<link rel="manifest" href="#">
+<!-- 🔗 Le SVG d'abord : les navigateurs qui le comprennent le preferent, et
+     il reste net sur un ecran a haute densite. Le PNG est le repli pour Safari
+     d'avant 16.4, qui sinon n'afficherait rien dans l'onglet. -->
+<!-- 🔄 2026-09-30 : « ?v=2 » parce que le monogramme officiel remplace le
+     reconstruit, et que ces fichiers partent en cache immuable d'un an. -->
+<link rel="icon" href="#" type="image/svg+xml">
+<link rel="icon" href="#" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="#">
+<meta name="apple-mobile-web-app-title" content="Mon espace">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<!-- 🔄 2026-08-18. LA FEUILLE ETAIT ECRITE ICI, dans chaque page.
+     Une page faisait 138 836 octets dont 128 845 de style, soit 92 %, et un
+     HTML prive ne se met pas en cache : le navigateur retelechargeait et
+     reanalysait la meme feuille a chaque onglet touche. Elle est maintenant un
+     fichier en cache immuable d'un an, avec son empreinte dans le nom pour
+     qu'un deploiement la renouvelle. Une navigation passe de 139 ko a 10. -->
+<link rel="stylesheet" href="../me-feuille.css"><link rel="stylesheet" href="../me-maquette.css"><meta name="robots" content="noindex, nofollow">
+</head>
 <body>
-<div class="maquette-bandeau">Maquette navigable · rien n’y est enregistré · <a href="../index.html">retour à la présentation</a></div>
+<div class="maquette-bandeau">Maquette navigable · écran réel de Mon Espace, participante inventée · <a href="../index.html">retour à la présentation</a></div>
 <a class="evitement" href="#contenu">Aller au contenu</a>
-<div class="bandeau large">
+<div class="bandeau">
   <div class="interieur">
     <header class="tete">
-      <a class="logo" href="ressources.html" aria-label="Mon Espace Momenta">
+      <!--
+        LE LOGO : le monogramme, le produit, la marque. Version 1c.
+
+        🔗 David, 2026-08-16, a partir de sa planche Claude Design : « le M
+        dans le carre blanc aux coins arrondis, et Mon Espace avec momenta en
+        dessous. Il n'y a pas de corail dans le logo. »
+
+        🔴 DEUX POLICES, ET LEURS ROLES SONT NETS. « momenta » est le logotype,
+        donc Baga, c'est l'autorite du brand kit. « MON ESPACE » est un
+        surtitre, et le guide range les sous-titres dans Montserrat. Ce n'est
+        pas une entorse a la regle, c'est son application.
+
+        🟡 La planche employait Nunito 900 pour les deux. Notre Baga n'existe
+        qu'en une graisse, celle du logotype officiel : c'est elle qui gagne.
+      -->
+      <a class="logo" href="index.html" aria-label="Mon Espace, version bêta, de momenta">
+        
+        
         <span class="logo-monogramme"><svg class="" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="24" fill="#f2f0eb"/><path d="M32.1033 68.3444C29.2068 69.9778 25.9675 70.8881 22.6541 71C18.4736 71 16.6431 68.9206 16.6431 65.4632V53.3876C16.6431 46.2976 16.371 36.8274 16 32.6686C19.0228 31.2917 22.2846 30.5339 25.5977 30.4389C29.9265 30.4389 31.4602 32.0673 31.4602 35.4495V39.2075C32.6396 36.5253 34.5466 34.2374 36.9594 32.6097C39.3722 30.982 42.1916 30.0816 45.0899 30.013C47.6834 29.88 50.2265 30.7723 52.1832 32.5016C54.1398 34.2309 55.3569 36.6621 55.578 39.2827C56.6192 36.4961 58.4906 34.1067 60.9328 32.4457C63.375 30.7847 66.267 29.9345 69.2077 30.013C75.7876 30.013 80.3143 33.796 80.3143 44.3685V57.7218C80.3143 61.9307 81.4769 64.2857 84 64.7367C83.2673 66.6297 81.9711 68.2449 80.2912 69.3582C78.6113 70.4715 76.631 71.0278 74.625 70.9499C68.3419 70.9499 65.5962 66.5155 65.5962 58.8993V48.6526C65.5962 44.8194 64.211 41.9383 61.2674 41.9383C58.3238 41.9383 55.9738 43.6419 55.9738 49.4543V58.9244C55.9738 61.4297 56.2706 65.363 56.5675 68.2442C53.6711 69.8999 50.4183 70.8117 47.0935 70.8998C42.9873 70.8998 41.1815 68.8204 41.1815 65.363V49.5545C41.1815 44.5438 39.7468 42.0385 36.2343 42.0385C33.9338 42.0385 31.4849 43.2912 31.4849 48.3269V59.1248C31.5247 62.2412 31.7394 65.3528 32.128 68.4446" fill="#01282b"/></svg></span>
         <span class="logo-texte">
-          <span class="logo-produit">Mon Espace</span>
+          
+          <span class="logo-rangee">
+            <span class="logo-produit">Mon Espace</span>
+            <span class="logo-beta">bêta</span>
+          </span>
           <span class="logo-marque">momenta</span>
         </span>
       </a>
-      <p class="sous-titre-bandeau">Ton parcours Essentielle.</p>
+      <nav class="onglets">
+         <a href="index.html"><svg class="icone-porte" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></svg><span>Accueil</span></a>
+         <a href="horaire.html"><svg class="icone-porte" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/></svg><span>Horaire</span></a>
+         <a href="journal.html" class="actif"><svg class="icone-porte" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M184,112a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h64A8,8,0,0,1,184,112Zm-8,24H112a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm48-88V208a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32H208A16,16,0,0,1,224,48ZM48,208H72V48H48Zm160,0V48H88V208H208Z"/></svg><span>Journal</span></a>
+         <a href="quatuor.html"><svg class="icone-porte" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></svg><span>Quatuor</span></a>
+       <a href="ressources.html"><svg class="icone-porte" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg><span>Ressources</span></a></nav>
+      
+  <details class="compte-menu">
+    <summary aria-label="Ton compte, Camille Beauregard">
+      <span class="pastille-compte" aria-hidden="true">C</span>
+      <span class="chevron" aria-hidden="true">&rsaquo;</span>
+    </summary>
+    <div class="compte-panneau">
+      <div class="compte-corps">
+        <p class="compte-identite">
+          <span class="compte-nom">Camille Beauregard</span>
+          <span class="compte-cohorte">Cohorte automne 2026</span>
+        </p>
+        <a class="lien-nu lien-menu" href="ressources.html"><svg class="icone-menu" viewBox="0 0 24 24" width="17" height="17"
+    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.3"/>
+    <rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/>
+    <rect x="14" y="14" width="7" height="7" rx="1.3"/></svg>Ressources</a>
+        <a class="lien-nu lien-menu" href="#"><svg class="icone-menu" viewBox="0 0 24 24" width="17" height="17"
+    fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true"><path d="M14 3v5h5"></path><path
+    d="M19 12V8l-5-5H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h5"></path><path
+    d="M17 15v6"></path><path d="M14.5 18.5 17 21l2.5-2.5"></path></svg>Mes données et mon compte</a>
+        <!-- 🔗 Les mots d'iOS, pas les nôtres. Le geste qu'elle devra faire
+             s'appelle « Sur l'écran d'accueil » dans son téléphone : employer un
+             autre vocabulaire l'obligerait à traduire. -->
+        <a class="lien-nu lien-menu" href="#"><svg class="icone-menu" viewBox="0 0 24 24" width="17" height="17"
+    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/>
+    <path d="M12 9v6M9 12h6"/></svg>Installer l'application</a>
+        <!-- 🐛 2026-08-28, banc d'utilisatrice, motif « aucun chemin pour se
+             corriger ». Son autorisation aux photos ne s'atteignait que par la
+             zone photo fermee, donc seulement tant qu'elle n'avait PAS
+             autorise : celle qui avait dit oui n'avait plus aucun chemin pour
+             revoir ou retirer son consentement. La Loi 25 veut qu'il se retire
+             aussi facilement qu'il se donne, et « aussi facilement » suppose
+             d'abord qu'un chemin existe. -->
+        <a class="lien-nu lien-menu" href="#"><svg class="icone-menu" viewBox="0 0 24 24" width="17" height="17"
+    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/>
+    <path d="M8.5 12.2l2.4 2.4 4.6-4.9"/></svg>Mes autorisations</a>
+        <a class="lien-nu lien-menu" href="mailto:bonjour@momentareseau.com" target="_blank" rel="noopener"><svg class="icone-menu" viewBox="0 0 24 24" width="17" height="17"
+    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/>
+    <path d="M3 6l9 7 9-7"/></svg>Nous écrire</a>
+      </div>
+      <!-- 🔴 La sortie vit dans sa propre surface crème, jamais derrière un
+           trait : la règle 4 du produit veut que la hiérarchie passe par un
+           remplissage, pas par une bordure. -->
+      <div class="compte-sortie">
+        <form method="post" action="/espace/sortir">
+          <button class="lien-nu lien-menu lien-sortie" type="submit"><svg class="icone-menu icone-sortie" viewBox="0 0 24 24" width="17" height="17"
+    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3
+    M10 8l-4 4 4 4M6 12h12"/></svg>Me déconnecter</button>
+        </form>
+      </div>
       
       
-    <nav class="onglets" aria-label="Mon Espace"><a href="index.html" class=""><svg class="glyphe" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></svg><span>Accueil</span></a><a href="horaire.html" class=""><svg class="glyphe" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/></svg><span>Horaire</span></a><a href="journal.html" class="actif "><svg class="glyphe" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M184,112a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h64A8,8,0,0,1,184,112Zm-8,24H112a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm48-88V208a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32H208A16,16,0,0,1,224,48ZM48,208H72V48H48Zm160,0V48H88V208H208Z"/></svg><span>Journal</span></a><a href="quatuor.html" class=""><svg class="glyphe" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></svg><span>Quatuor</span></a><a href="ressources.html" class=""><svg class="glyphe" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg><span>Ressources</span></a></nav>
+    </div>
+  </details>
     </header>
   </div>
 </div>
 
-<main class="enveloppe large" id="contenu">
-<h1>Journal</h1><div class="faux-ecran"><p class="detail">Écran actuel de Mon Espace, inchangé</p><p>Ce qu’elle a déposé pendant le parcours. Elle seule le lit.</p><div class="apercu-flou" aria-hidden="true"><div></div><div class="court"></div></div></div>
+<div class="enveloppe">
+<main id="contenu">
+<h1 class="hors-vue">Mon journal</h1>
+  <h2 class="titre-marque titre-journal">Ajouter une note/photo à mon journal</h2>
+  <div class="carte">
+    <h2 class="sous-titre">Quel genre de journée tu passes?</h2>
+    <div class="etats">
+      <a class="lien-bouton etat" href="#">Ça va bien</a><a class="lien-bouton etat" href="#">Entre les deux</a><a class="lien-bouton etat" href="#">C'est plus dur</a>
+    </div>
+    <h2 class="sous-titre">Écris une note au journal</h2>
+    <div class="etats">
+      
+      <a class="lien-bouton etat etat-large" href="journal.html"><svg class="icone-porte" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>Pose-moi une question</a>
+      
+      
+      <a class="lien-bouton etat etat-depot" href="journal.html"><svg class="icone-porte" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>Écris ou ajoute une photo</a>
+    </div>
+  </div>
+    
+    <div class="carte carte-journal">
+    <h2 class="sous-titre">Ton journal</h2>
+    <div class="mur">
+      <p class="mois">Septembre 2026</p>
+      <a class="tuile v2" href="#">
+        <span class="hors-vue">Pourquoi as-tu choisi de t'inscrire à ce parcours?, 15 septembre 2026.</span>
+        <p><span class="amorce-dite">Je m'inscris parce que :</span> Je veux retrouver un équilibre sans renoncer à ce que je construis.</p>
+      </a>
+    </div>
+    </div>
 </main>
-<footer class="pied large pied-v2">
-  <p class="pied-marque">Mon Espace · Momenta</p>
-  <nav aria-label="Pied de page"><a href="comment.html">Comment ça marche</a><a href="suggerer.html">Suggérer une ressource</a><a href="entreprise.html">Inscrire une entreprise</a><a href="confidentialite.html">Confidentialité</a></nav>
-</footer>
-<div class="bascule" role="navigation" aria-label="Changer de vue">
+</div>
+
+<div class="pied-signature">
+  <p class="pied-mention">© 2026 Momenta. Tous droits réservés.
+    <span aria-hidden="true"> · </span>
+    <span class="pied-version">v1.1</span></p>
+</div>
+
+
+
+<div class="barre-dev">
+  
+  </div><div class="bascule" role="navigation" aria-label="Changer de vue">
   <span class="bascule-titre">Tu regardes comme</span>
   <a href="../public/verrou-journal.html">une femme du public</a>
   <span class="choisi">une participante</span>
