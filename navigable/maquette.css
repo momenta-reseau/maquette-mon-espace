@@ -524,3 +524,9 @@ main h1,.fv-corps h1,.une-texte h3,.porte h1{font-family:'Baga',Georgia,serif;fo
 }
 /* couvertures 3D à fond transparent : le livre a déjà son propre espace autour */
 img[src*="-couverture."]{padding:3%!important;object-fit:contain!important}
+/* livres détourés : pas de carré blanc derrière, le livre et son ombre se posent sur le fond */
+.tuile-art:has(img[src*="-livre."],img[src*="-couverture."]),
+.vig:has(img[src*="-livre."],img[src*="-couverture."]),
+.signe-carte:has(img[src*="-livre."],img[src*="-couverture."]){background:transparent!important;box-shadow:none!important;border:0!important}
+.fv-visuel:has(img[src*="-livre."],img[src*="-couverture."]){background:#f2f0eb!important}
+img[src*="-livre."]{padding:2%!important;object-fit:contain!important}
