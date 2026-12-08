@@ -8,7 +8,6 @@
   function e(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var SYN = { nounou: 'gardienne', babysitter: 'gardienne', cpe: 'garderie', souper: 'repas', soupers: 'repas', traiteur: 'repas',
     epuisee: 'stress', burnout: 'stress', lavage: 'lessive', conjoint: 'partage', chum: 'partage', job: 'travail', dodo: 'sommeil' };
-  var POPULAIRES = ['b-repas-prepares.html', 'b-gardienne.html', 'b-partage-des-taches.html', 'b-retour-au-travail.html', 'b-culpabilite.html'];
   var donnees = null, attente = null;
   function charger() {
     if (!attente) attente = fetch('../index-recherche.json').then(function (r) { return r.json(); }).then(function (d) { donnees = d; return d; });
@@ -46,13 +45,7 @@
   function lien(f) { return f.s === 'outil' ? (mode === 'public' ? f.p : f.u) : f.u; }
   function options(q) {
     var o = [];
-    if (!q.trim()) {
-      POPULAIRES.forEach(function (u) {
-        var f = donnees.items.filter(function (x) { return x.u === u; })[0];
-        if (f) o.push({ html: '<span class="sg-vig sg-ico">' + LOUPE + '</span><span class="sg-texte"><span>' + e(f.t) + '</span></span>', href: f.u, groupe: o.length ? null : 'Souvent cherché' });
-      });
-      return o;
-    }
+    if (q.trim().length < 2) return o;   // rien tant qu'elle n'a pas tapé
     var r = chercher(q);
     r.filter(function (x) { return x.f.s === 'categorie' || x.f.s === 'besoin'; }).slice(0, 3).forEach(function (x) {
       o.push({ html: '<span class="sg-vig sg-ico">' + LOUPE + '</span><span class="sg-texte"><span>' + surligner(x.f.t, q) + '</span></span><span class="sg-type">' + (x.f.s === 'categorie' ? 'Catégorie' : 'Besoin') + '</span>', href: x.f.u });
