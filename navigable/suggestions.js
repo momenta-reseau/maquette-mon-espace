@@ -83,10 +83,10 @@
     function ouvrir() {
       charger().then(function () {
         courantes = options(champ.value);
-        if (!courantes.length || document.activeElement !== champ) return fermer();
+        if (!courantes.length) return fermer();
         liste.innerHTML = courantes.map(function (o, i) {
           return (o.groupe ? '<li class="sg-groupe" role="presentation">' + o.groupe + '</li>' : '')
-            + '<li role="option" id="' + liste.id + '-' + i + '" aria-selected="false" class="sg-option' + (o.fin ? ' sg-fin' : '') + '" data-i="' + i + '">' + o.html + '</li>';
+            + '<li role="option" id="' + liste.id + '-' + i + '" aria-selected="false" class="sg-option' + (o.fin ? ' sg-fin' : '') + '"><a class="sg-lien" href="' + e(o.href) + '" tabindex="-1">' + o.html + '</a></li>';
         }).join('');
         liste.hidden = false; champ.setAttribute('aria-expanded', 'true'); actif = -1;
       });
@@ -94,7 +94,9 @@
     function aller(i) { location.href = courantes[i].href; }
     champ.addEventListener('input', ouvrir);
     champ.addEventListener('focus', ouvrir);
-    champ.addEventListener('blur', function () { setTimeout(fermer, 120); });
+    // la liste se ferme seulement quand on touche ou clique hors du formulaire, ou que le focus le quitte
+    document.addEventListener('pointerdown', function (ev) { if (!boite.contains(ev.target)) fermer(); });
+    boite.addEventListener('focusout', function (ev) { if (ev.relatedTarget && !boite.contains(ev.relatedTarget)) fermer(); });
     champ.addEventListener('keydown', function (ev) {
       var nb = liste.querySelectorAll('[role=option]').length;
       if (ev.key === 'ArrowDown') { ev.preventDefault(); if (liste.hidden) ouvrir(); else marquer((actif + 1) % nb); }
@@ -103,10 +105,6 @@
       else if (ev.key === 'Enter' && !liste.hidden && actif >= 0) { ev.preventDefault(); aller(actif); }
     });
     liste.addEventListener('mousedown', function (ev) { ev.preventDefault(); });   // garder le focus dans le champ
-    liste.addEventListener('click', function (ev) {
-      var li = ev.target.closest('[role=option]');
-      if (li) aller(+li.getAttribute('data-i'));
-    });
     if (form) form.addEventListener('submit', fermer);
   });
 })();
