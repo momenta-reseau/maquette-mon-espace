@@ -80,3 +80,17 @@ body{padding-bottom:84px}
 #outil{scroll-margin-top:16px}
 .survol-force .infobulle{display:block;position:absolute;left:12px;right:12px;bottom:70px;z-index:5}
 .survol-force .infobulle .bulle{margin:0}
+/* Les images des cartes : le carré du Village, rempli par l'image de la ressource. */
+.signe-carte.signe-image{background:#fff;box-shadow:inset 0 0 0 1px #d9d4cd;overflow:hidden}
+.signe-carte.signe-image img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+/* La signature Momenta : carré rond cerclé de corail, « m » en médaillon, fond rosé. */
+.carte-momenta,.fiche-momenta{background:#fbf1ee;box-shadow:inset 0 0 0 1px #f0d9d3}
+.fiche-momenta{border-radius:14px;padding:18px}
+.carte-cohorte .signe-carte.signe-momenta,.signe-carte.signe-momenta{position:relative;border-radius:50%;outline:2px solid #d9534f;outline-offset:3px;background:#01282b;color:#f2f0eb;margin:5px;overflow:visible}
+.signe-momenta img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.signe-momenta .grand-m svg{width:50px;height:50px;display:block}
+.signe-momenta .medaillon{position:absolute;right:-8px;bottom:-8px;width:26px;height:26px;border-radius:50%;background:#01282b;color:#f2f0eb;display:grid;place-items:center;box-shadow:0 0 0 2px #fbf1ee}
+.carte-cohorte .signe-momenta .medaillon{box-shadow:0 0 0 2px #e9e6e0}
+.signe-momenta .medaillon svg{width:18px;height:18px}
+.signe-momenta .medaillon .glyphe{width:14px;height:14px}
+.etiquette-momenta-maq{background:#01282b;color:#f2f0eb}
