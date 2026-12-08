@@ -522,3 +522,5 @@ main h1,.fv-corps h1,.une-texte h3,.porte h1{font-family:'Baga',Georgia,serif;fo
   .cat span:last-child{overflow-wrap:normal;hyphens:manual}
   .cat-icone{flex:0 0 auto;width:38px;height:38px}
 }
+/* couvertures 3D à fond transparent : le livre a déjà son propre espace autour */
+img[src*="-couverture."]{padding:3%!important;object-fit:contain!important}
