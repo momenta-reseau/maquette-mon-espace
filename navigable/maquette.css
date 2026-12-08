@@ -509,3 +509,16 @@ main h1,.fv-corps h1,.une-texte h3,.porte h1{font-family:'Baga',Georgia,serif;fo
 .fv-truc{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:16px}
 .fv-truc .fv-icone svg{width:56px;height:56px}
 .fv-truc::after{font-size:clamp(1.5rem,4vw,2.25rem)}
+
+/* les tuiles de catégorie, un peu plus grandes */
+.cats{gap:10px}
+.cat{min-height:72px;padding:10px 14px;gap:12px;font-size:.95rem}
+.cat-icone{flex-basis:42px;width:42px;height:42px;border-radius:12px}
+.cat-icone svg{width:22px;height:22px}
+/* téléphone : l'icône au-dessus du texte, les mots gardent toute la largeur */
+@media (max-width:599px){
+  .cats{grid-auto-rows:auto}
+  .cat{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;min-height:0;height:100%;padding:12px 14px 14px;font-size:.9rem}
+  .cat span:last-child{overflow-wrap:normal;hyphens:manual}
+  .cat-icone{flex:0 0 auto;width:38px;height:38px}
+}
