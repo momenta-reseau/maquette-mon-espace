@@ -496,3 +496,16 @@ main h1,.fv-corps h1,.une-texte h3,.porte h1{font-family:'Baga',Georgia,serif;fo
   .bouton-chercher .loupe{display:block}
   .bouton-chercher .txt-chercher{display:none}
 }
+
+/* les trucs sans image : tuile « Truc de mom » en vert nuit (option B retenue) */
+.vig.vig-truc,.tuile-art.art-truc,.fv-truc{background:#01282b!important;box-shadow:none!important}
+.vig.vig-truc .vig-icone svg,.art-truc .tuile-icone svg,.fv-truc .fv-icone svg{color:#f2f0eb!important;opacity:1!important}
+.vig.vig-truc .vig-icone svg{width:26px;height:26px}
+.tuile-art.art-truc{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.art-truc .tuile-icone svg{width:36px;height:36px}
+.tuile-art.art-truc::after,.fv-truc::after{content:"Truc de mom";content:"Truc de mom" / "";font-family:'Baga',Georgia,serif;font-weight:700;color:#f2f0eb;line-height:1;text-align:center}
+.tuile-art.art-truc::after{font-size:clamp(1rem,4.6cqi,1.25rem)}
+.tuile-art.art-truc{container-type:inline-size}
+.fv-truc{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.fv-truc .fv-icone svg{width:56px;height:56px}
+.fv-truc::after{font-size:clamp(1.5rem,4vw,2.25rem)}
