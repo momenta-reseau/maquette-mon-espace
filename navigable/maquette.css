@@ -530,3 +530,6 @@ img[src*="-couverture."]{padding:3%!important;object-fit:contain!important}
 .signe-carte:has(img[src*="-livre."],img[src*="-couverture."]){background:transparent!important;box-shadow:none!important;border:0!important}
 .fv-visuel:has(img[src*="-livre."],img[src*="-couverture."]){background:#f2f0eb!important}
 img[src*="-livre."]{padding:2%!important;object-fit:contain!important}
+/* « Qu'est-ce qui te pèse le plus? » tient sur une ligne : la taille suit la largeur de l'encadré */
+.accueil-v2 .entree{container-type:inline-size}
+.accueil-v2 .entree h1{white-space:nowrap;font-size:min(2rem,calc(100cqi / 15.6))!important}
