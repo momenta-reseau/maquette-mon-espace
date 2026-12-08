@@ -213,7 +213,7 @@ body{padding-bottom:84px}
 .carte.carte-pro{display:flex;flex-direction:column;gap:12px}
 .carte-pro > .gestes-carte,.carte-pro > .debloquer{margin-top:auto}
 .carte-une{align-self:start}
-@media (max-width:700px){.preciser.defilant{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}}
+
 .pied.pied-v2{border-top:1px solid #ded9d4;margin-top:40px;padding-top:18px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
 .pied-v2 .pied-marque{margin:0;font-weight:700;color:#01282b}
 .pied-v2 nav{display:flex;flex-wrap:wrap;gap:4px 18px}
@@ -413,7 +413,7 @@ main h1,.fv-corps h1,.une-texte h3,.porte h1{font-family:'Baga',Georgia,serif;fo
   .bandeau .tete .logo{align-self:center;padding-bottom:.6rem;flex:0 0 auto}
   .bandeau .tete nav.onglets{order:2!important;flex:1 1 auto;margin:0!important}
   .bandeau nav.onglets > a{flex-direction:row!important;gap:.4rem!important;min-height:48px;font-size:1rem!important;padding:0 .6rem!important}
-  .btn-connexion,.compte-menu{order:3!important;align-self:center;padding-bottom:.6rem;margin-left:0}
+  .btn-connexion,.compte-menu{order:3!important;align-self:center;margin-bottom:.6rem;margin-left:0}
   .bandeau .tete .sous-titre-bandeau{display:none}
 }
 /* le pied de page : le bandeau vert nuit du vrai Mon Espace */
@@ -427,3 +427,39 @@ main h1,.fv-corps h1,.une-texte h3,.porte h1{font-family:'Baga',Georgia,serif;fo
 .bandeau .tete nav.onglets{order:3}
 .bandeau .tete .compte-menu{order:2}
 @media (min-width:840px){.bandeau nav.onglets > a{flex:1 1 auto!important;white-space:nowrap}}
+
+/* les pilules : texte centré, et l'infobulle se tait quand « Aller plus loin » est ouvert */
+.bouton,.bouton-vente,.btn-une,.fv-principal,.fv-second,.action-carte,.action-cohorte,.debloquer > summary,.porte-bouton,.porte-secondaire,.coh-entrer,.btn-connexion,.accueil-v2 .entree .bouton,.bouton-like{text-align:center;justify-content:center;text-wrap:balance;line-height:1.2}
+.carte-cohorte:has(.debloquer[open]) .infobulle{display:none!important}
+
+/* la barre des sous-catégories : des filtres, pas des boutons d'action */
+.preciser.defilant{-webkit-mask-image:none!important;mask-image:none!important;margin:0 0 1.4rem}
+.preciser .grille-besoins{gap:8px!important;margin:0!important}
+.besoin{min-height:40px!important;padding:0 16px!important;border:0!important;border-radius:999px!important;background:#e6e3de!important;color:#01282b!important;font-weight:500!important;font-size:.9375rem;white-space:nowrap;justify-content:center}
+.besoin:hover{background:#ded9d4!important}
+.besoin:focus-visible{outline:2px solid #01282b;outline-offset:2px}
+.besoin.choisi{background:#01282b!important;color:#f2f0eb!important}
+/* téléphone : un seul rang qui défile, collé aux bords de l'écran, avec un fondu là où il reste quelque chose */
+@media (max-width:839px){
+  .preciser.defilant .grille-besoins{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -16px!important;padding:2px 16px 4px!important;scroll-padding-inline:16px;scroll-snap-type:x proximity}
+  .preciser.defilant .grille-besoins::-webkit-scrollbar{display:none}
+  .preciser.defilant .grille-besoins > li{scroll-snap-align:start;flex:0 0 auto}
+  .grille-besoins.suite-droite{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent)}
+  .grille-besoins.suite-gauche{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 48px),transparent)}
+  .grille-besoins.suite-gauche.suite-droite{-webkit-mask-image:linear-gradient(to right,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to right,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+}
+/* ordinateur : tout est visible d'un coup, sur deux rangs au besoin */
+@media (min-width:840px){.preciser.defilant .grille-besoins{flex-wrap:wrap!important;overflow:visible!important}}
+
+/* « Me connecter » ne se laisse jamais comprimer par l'en-tête */
+.btn-connexion{flex:0 0 auto!important;white-space:nowrap!important}
+.compte-menu{flex:0 0 auto}
+/* petit téléphone : le bouton de vente tient sur une ligne */
+@media (max-width:400px){.bouton-vente,.porte-bouton{font-size:.9rem;padding-inline:14px!important}}
+/* « Ajouter ou changer une catégorie » : une liste de rangées égales, même style que les filtres */
+.pastilles-choix .grille-pastilles{display:grid!important;gap:8px!important}
+.pastilles-choix .pastille{width:100%;box-sizing:border-box;border:0!important;border-radius:14px!important;background:#e6e3de!important;color:#01282b!important;font-weight:500!important;min-height:48px;padding:10px 16px!important;line-height:1.25}
+.pastilles-choix .pastille:hover{background:#ded9d4!important}
+.pastilles-choix .pastille.choisie{background:#01282b!important;color:#f2f0eb!important}
+@media (min-width:840px){.pastilles-choix .grille-pastilles{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}}
+.bouton-vente{display:inline-flex!important;align-items:center;justify-content:center}
