@@ -391,3 +391,5 @@ main h1,.fv-corps h1,.une-texte h3,.porte h1{font-family:'Baga',Georgia,serif;fo
 .carte-une,.accueil-v2 .entree,.accueil-v2 .entree h1,.coh-tete,.coh-tete h1,.une-texte{color:#fcfcfa}
 /* Le bandeau de maquette n'est pas le produit : il ne prend pas de corail */
 .maquette-bandeau{background:#ded9d4;color:#01282b}.maquette-bandeau a{color:#01282b}
+/* La question d'accueil est une invite, pas un titre de marque : Montserrat */
+.accueil-v2 .entree h1,main h1.question{font-family:'Montserrat',system-ui,sans-serif;font-weight:700;letter-spacing:0;line-height:1.2}
