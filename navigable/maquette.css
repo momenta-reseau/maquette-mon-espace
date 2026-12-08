@@ -533,3 +533,6 @@ img[src*="-livre."]{padding:2%!important;object-fit:contain!important}
 /* « Qu'est-ce qui te pèse le plus? » tient sur une ligne : la taille suit la largeur de l'encadré */
 .accueil-v2 .entree{container-type:inline-size}
 .accueil-v2 .entree h1{white-space:nowrap;font-size:min(2rem,calc(100cqi / 15.6))!important}
+/* grands titres en Baga : lignes équilibrées, un peu plus d'air entre elles, et du fil d'Ariane */
+main h1,.fv-corps h1{text-wrap:balance;line-height:1.16!important}
+nav.fil + h1{margin-top:10px!important;margin-bottom:16px!important}
