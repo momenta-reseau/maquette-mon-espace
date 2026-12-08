@@ -188,3 +188,10 @@ body{padding-bottom:84px}
   .une-texte{align-content:center;padding:20px 24px}
   .une-texte h3{font-size:1.35rem}
 }
+/* La une : jamais plus haute que 280 px sur ordinateur ; une couverture se pose entière. */
+.une-couverture{background:#efe9e1}
+.une-couverture img{object-fit:contain;padding:10px 0}
+@media (min-width:700px){
+  .carte-une{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}
+  .une-visuel{min-height:0;height:280px}
+}
