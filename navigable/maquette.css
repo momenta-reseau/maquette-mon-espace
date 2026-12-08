@@ -94,3 +94,47 @@ body{padding-bottom:84px}
 .signe-momenta .medaillon svg{width:18px;height:18px}
 .signe-momenta .medaillon .glyphe{width:14px;height:14px}
 .etiquette-momenta-maq{background:#01282b;color:#f2f0eb}
+/* ---- La carte à hero (v2) ---- */
+.carte.carte-v2{padding:0;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.carte-v2 .hero-lien{display:block;text-decoration:none}
+.carte-v2 .hero{position:relative;aspect-ratio:2/1;background:#fff;border-bottom:1px solid #ece8e1;overflow:hidden}
+@media (min-width:600px){.carte-v2 .hero{aspect-ratio:16/9}}
+.carte-v2 .hero img{width:100%;height:100%;display:block}
+.carte-v2 .hero-photo img{object-fit:cover;object-position:50% 30%}
+.carte-v2 .hero-logo img{object-fit:contain;padding:10px 0}
+.carte-v2 .hero-vide{background:#e9efe9;display:grid;place-items:center}
+.carte-v2 .hero-vide .hero-icone svg{width:48px;height:48px;color:#01282b;opacity:.75}
+.carte-v2 .hero-marque{background:#01282b;color:#f2f0eb;display:grid;place-items:center}
+.carte-v2 .hero-marque .hero-m svg{width:86px;height:86px}
+.carte-v2 .puce{position:absolute;left:10px;top:10px;max-width:calc(100% - 64px);background:rgba(252,252,250,.94);color:#01282b;border-radius:999px;padding:4px 10px;font:600 .72rem/1.2 Montserrat,sans-serif;box-shadow:0 1px 4px rgba(1,40,43,.12)}
+.carte-v2 .puce-momenta{background:#01282b;color:#f2f0eb}
+.carte-v2 .hero-badge{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;background:#01282b;color:#f2f0eb;display:grid;place-items:center;box-shadow:0 0 0 2px #fcfcfa}
+.carte-v2 .hero-badge .glyphe{width:15px;height:15px}
+.carte-v2 .badge-m svg{width:22px;height:22px}
+.carte-v2 .corps{padding:14px 16px 4px;display:grid;gap:6px}
+.carte-v2 h3{margin:0;font-size:1.05rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.carte-v2 h3 a{color:inherit;text-decoration:none}
+.carte-v2 .pourquoi{margin:0;font-size:.95rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.carte-v2 .reperes{margin:0;font-size:.82rem;color:#4f6162}
+.carte-v2 .question-gratuite{margin:4px 0 0}
+.carte-v2 > .gestes-carte{display:flex;align-items:center;gap:8px;padding:10px 16px 16px;margin-top:auto;flex-wrap:nowrap}
+.carte-v2 > .gestes-carte .action-carte,.carte-v2 > .gestes-carte .action-cohorte{margin-right:auto}
+.carte-v2 > .gestes-carte form{margin:0}
+.carte-v2 > .gestes-carte .bouton-like{min-width:44px;min-height:44px;padding:0 12px;border-radius:999px;justify-content:center;gap:6px}
+.carte-v2 > .debloquer{padding:10px 16px 16px;margin-top:auto}
+.carte-v2.carte-momenta{background:#fbf1ee}
+.carte-v2.carte-momenta .hero{border-bottom:3px solid #d9534f}
+.carte-v2.carte-cohorte{background:#efece7;border:1.5px dashed #9aa5a4}
+.carte-v2.carte-cohorte .hero{filter:saturate(.75)}
+.carte-v2.carte-cohorte h3{color:#3d4d4e}
+.hors-vue{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.carte-v2 .infobulle{z-index:6}
+/* Un logo respire dans son hero ; un truc sans image n'a qu'un bandeau étroit. */
+.carte-v2 .hero-logo img{object-fit:contain;padding:9% 0;max-height:100%}
+.carte-v2 .hero.hero-vide{aspect-ratio:auto;height:56px;display:flex;align-items:center;justify-content:flex-end;padding:0 16px}
+.carte-v2 .hero-vide .hero-icone svg{width:26px;height:26px;opacity:.7}
+.carte-v2 .hero-vide .puce{top:50%;transform:translateY(-50%)}
+.carte-v2 .puce{white-space:nowrap;max-width:none;overflow:hidden;text-overflow:ellipsis}
+.carte-v2 > .gestes-carte{flex-wrap:wrap}
+.carte-v2 > .gestes-carte .action-carte,.carte-v2 > .gestes-carte .action-cohorte{margin-right:0;white-space:nowrap}
+.carte-v2 > .gestes-carte form.garder{margin-left:auto}
