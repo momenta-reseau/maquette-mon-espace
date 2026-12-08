@@ -19,7 +19,7 @@
       var dedans = f.img ? '<img src="../carres/' + f.img + '" alt="" loading="lazy">'
         : f.mom ? '<span class="vig-m">' + d.m + '</span>' : '<span class="vig-icone">' + (f.ico || '') + '</span>';
       var cls = 'vig' + (f.photo || verrou || ouvert ? ' vig-photo' : '') + (f.mom || verrou || ouvert ? ' vig-momenta' : '') + (f.img || f.mom ? '' : ' vig-truc');
-      var badge = verrou ? d.cadenas : ouvert ? d.ouvert : f.mom ? d.m : '';
+      var badge = verrou ? d.m : ouvert ? d.ouvert : f.mom ? d.m : '';   // le cadenas reste sur le bouton, pas sur la photo
       return '<span class="' + cls + '">' + dedans + (badge ? '<span class="vig-badge">' + badge + '</span>' : '') + '</span>';
     }
     function carte(f) {
