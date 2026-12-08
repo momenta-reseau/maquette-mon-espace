@@ -485,3 +485,14 @@ main h1,.fv-corps h1,.une-texte h3,.porte h1{font-family:'Baga',Georgia,serif;fo
 .barre-recherche.sg-boite{z-index:40}
 .sg-option{padding:0!important}
 .sg-lien{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:6px 10px;color:inherit;text-decoration:none;border-radius:10px;-webkit-tap-highlight-color:transparent}
+
+/* téléphone : la loupe va dans le champ, la zone de texte prend toute la largeur */
+.bouton-chercher .loupe{display:none;width:20px;height:20px}
+@media (max-width:599px){
+  .barre-recherche{display:block!important;position:relative}
+  .barre-recherche .champ{width:100%}
+  .barre-recherche input[name=q]{width:100%;box-sizing:border-box;padding-right:56px!important}
+  .barre-recherche .bouton-chercher{position:absolute;right:4px;top:4px;bottom:4px;width:auto;aspect-ratio:1;min-height:0!important;min-width:40px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border-radius:999px!important}
+  .bouton-chercher .loupe{display:block}
+  .bouton-chercher .txt-chercher{display:none}
+}
