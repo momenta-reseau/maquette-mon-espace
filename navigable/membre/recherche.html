@@ -41,13 +41,14 @@
 </div>
 
 <main class="enveloppe large" id="contenu">
-<h1 id="titre-recherche">Ta recherche</h1>
-<p><a href="ressources.html">Nouvelle recherche</a></p>
+<nav class="fil" aria-label="Fil d’Ariane"><ol><li><a href="ressources.html">Ressources</a></li><li aria-current="page">Recherche</li></ol></nav><h1 id="titre-recherche">Ta recherche</h1>
+<form method="get" action="recherche.html" class="barre-recherche"><div class="champ"><label for="q" class="hors-vue">Chercher</label><input id="q" name="q" type="search" maxlength="80" autocomplete="off"></div><button class="bouton plein" type="submit">Chercher</button></form>
 <div id="resultats-recherche"><p>Recherche en cours…</p></div>
 <script src="../recherche.js"></script>
 </main>
-<footer class="pied large">
-  <p>Mon Espace Momenta · version 0.1 · <a href="confidentialite.html">Confidentialité</a></p>
+<footer class="pied large pied-v2">
+  <p class="pied-marque">Mon Espace · Momenta</p>
+  <nav aria-label="Pied de page"><a href="comment.html">Comment ça marche</a><a href="suggerer.html">Suggérer une ressource</a><a href="entreprise.html">Inscrire une entreprise</a><a href="confidentialite.html">Confidentialité</a></nav>
 </footer>
 <div class="bascule" role="navigation" aria-label="Changer de vue">
   <span class="bascule-titre">Tu regardes comme</span>
