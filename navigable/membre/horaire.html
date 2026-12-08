@@ -3,36 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Le bandeau est en vert nuit : sans ce changement, la barre d'état de
-     l'iPhone reste crème au-dessus et la jointure se voit. Dans l'application
-     installée, c'est la première chose qu'elle voit.
-     🔄 2026-08-28 : la valeur n'est plus recopiée. Le manifeste disait crème
-     pendant que cette balise disait vert nuit, donc la même application
-     montrait deux barres d'état selon la porte d'entrée. -->
+
 <meta name="theme-color" content="#01282b">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Horaire</title>
-<!-- 🔴 Aucune requête de police vers un tiers. Les trois fichiers sont servis
-     par l'espace ; le préchargement vise le romain, seul nécessaire au premier
-     rendu de toutes les pages. Voir le module des polices. -->
+
 <link rel="preload" href="#" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="#">
-<!-- 🔗 Le SVG d'abord : les navigateurs qui le comprennent le preferent, et
-     il reste net sur un ecran a haute densite. Le PNG est le repli pour Safari
-     d'avant 16.4, qui sinon n'afficherait rien dans l'onglet. -->
-<!-- 🔄 2026-09-30 : « ?v=2 » parce que le monogramme officiel remplace le
-     reconstruit, et que ces fichiers partent en cache immuable d'un an. -->
+
+
 <link rel="icon" href="#" type="image/svg+xml">
 <link rel="icon" href="#" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="#">
 <meta name="apple-mobile-web-app-title" content="Mon espace">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<!-- 🔄 2026-08-18. LA FEUILLE ETAIT ECRITE ICI, dans chaque page.
-     Une page faisait 138 836 octets dont 128 845 de style, soit 92 %, et un
-     HTML prive ne se met pas en cache : le navigateur retelechargeait et
-     reanalysait la meme feuille a chaque onglet touche. Elle est maintenant un
-     fichier en cache immuable d'un an, avec son empreinte dans le nom pour
-     qu'un deploiement la renouvelle. Une navigation passe de 139 ko a 10. -->
+
 <link rel="stylesheet" href="../me-feuille.css"><link rel="stylesheet" href="../me-maquette.css"><meta name="robots" content="noindex, nofollow">
 </head>
 <body>
@@ -41,21 +26,7 @@
 <div class="bandeau">
   <div class="interieur">
     <header class="tete">
-      <!--
-        LE LOGO : le monogramme, le produit, la marque. Version 1c.
-
-        🔗 David, 2026-08-16, a partir de sa planche Claude Design : « le M
-        dans le carre blanc aux coins arrondis, et Mon Espace avec momenta en
-        dessous. Il n'y a pas de corail dans le logo. »
-
-        🔴 DEUX POLICES, ET LEURS ROLES SONT NETS. « momenta » est le logotype,
-        donc Baga, c'est l'autorite du brand kit. « MON ESPACE » est un
-        surtitre, et le guide range les sous-titres dans Montserrat. Ce n'est
-        pas une entorse a la regle, c'est son application.
-
-        🟡 La planche employait Nunito 900 pour les deux. Notre Baga n'existe
-        qu'en une graisse, celle du logotype officiel : c'est elle qui gagne.
-      -->
+      
       <a class="logo" href="index.html" aria-label="Mon Espace, version bêta, de momenta">
         
         
@@ -97,20 +68,12 @@
     stroke-linejoin="round" aria-hidden="true"><path d="M14 3v5h5"></path><path
     d="M19 12V8l-5-5H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h5"></path><path
     d="M17 15v6"></path><path d="M14.5 18.5 17 21l2.5-2.5"></path></svg>Mes données et mon compte</a>
-        <!-- 🔗 Les mots d'iOS, pas les nôtres. Le geste qu'elle devra faire
-             s'appelle « Sur l'écran d'accueil » dans son téléphone : employer un
-             autre vocabulaire l'obligerait à traduire. -->
+        
         <a class="lien-nu lien-menu" href="#"><svg class="icone-menu" viewBox="0 0 24 24" width="17" height="17"
     fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
     stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/>
     <path d="M12 9v6M9 12h6"/></svg>Installer l'application</a>
-        <!-- 🐛 2026-08-28, banc d'utilisatrice, motif « aucun chemin pour se
-             corriger ». Son autorisation aux photos ne s'atteignait que par la
-             zone photo fermee, donc seulement tant qu'elle n'avait PAS
-             autorise : celle qui avait dit oui n'avait plus aucun chemin pour
-             revoir ou retirer son consentement. La Loi 25 veut qu'il se retire
-             aussi facilement qu'il se donne, et « aussi facilement » suppose
-             d'abord qu'un chemin existe. -->
+        
         <a class="lien-nu lien-menu" href="#"><svg class="icone-menu" viewBox="0 0 24 24" width="17" height="17"
     fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
     stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/>
@@ -120,9 +83,7 @@
     stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/>
     <path d="M3 6l9 7 9-7"/></svg>Nous écrire</a>
       </div>
-      <!-- 🔴 La sortie vit dans sa propre surface crème, jamais derrière un
-           trait : la règle 4 du produit veut que la hiérarchie passe par un
-           remplissage, pas par une bordure. -->
+      
       <div class="compte-sortie">
         <form method="post" action="/espace/sortir">
           <button class="lien-nu lien-menu lien-sortie" type="submit"><svg class="icone-menu icone-sortie" viewBox="0 0 24 24" width="17" height="17"
