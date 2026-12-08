@@ -496,3 +496,27 @@ main h1,.fv-corps h1,.une-texte h3,.porte h1{font-family:'Baga',Georgia,serif;fo
   .bouton-chercher .loupe{display:block}
   .bouton-chercher .txt-chercher{display:none}
 }
+
+/* le hero de l'accueil : la question, une phrase, la photo en feuille */
+.accueil-v2 .entree.hero{display:grid;grid-template-columns:minmax(0,1fr) 108px;grid-template-areas:"titre photo" "sous photo" "form form";column-gap:14px;align-items:center;padding:22px 18px 20px}
+.entree.hero h1{grid-area:titre;margin:0 0 6px!important;align-self:end}
+.entree.hero .hero-sous{grid-area:sous;margin:0 0 14px;color:#f2f0eb;opacity:.85;font-size:.9rem;line-height:1.4;align-self:start}
+.entree.hero .hero-photo{grid-area:photo;width:100%;height:auto;display:block;align-self:center}
+.entree.hero form{grid-area:form}
+@media (min-width:840px){
+  .accueil-v2 .entree.hero{grid-template-columns:minmax(0,1fr) clamp(240px,28vw,340px);grid-template-areas:". photo" "titre photo" "sous photo" "form photo" ". photo";grid-template-rows:1fr auto auto auto 1fr;column-gap:48px;padding:40px 48px;min-height:400px;box-sizing:border-box;align-content:center}
+  .entree.hero h1{font-size:2.5rem!important;margin-bottom:12px!important}
+  .entree.hero .hero-sous{font-size:1.125rem;max-width:34rem;margin-bottom:24px}
+}
+/* la barre compacte, en haut de l'écran une fois le hero passé */
+.recherche-collee{position:fixed;top:0;left:0;right:0;z-index:50;background:#01282b;padding:8px 16px;transform:translateY(-110%);transition:transform .2s ease;visibility:hidden}
+.recherche-collee.visible{transform:none;visibility:visible}
+@media (prefers-reduced-motion:reduce){.recherche-collee{transition:none}}
+.barre-compacte{max-width:720px;margin:0 auto!important;display:block!important;position:relative}
+.barre-compacte .champ{width:100%}
+.barre-compacte input{width:100%;box-sizing:border-box;min-height:44px;border:0;border-radius:999px;padding:0 52px 0 18px!important;font:inherit;font-size:1rem;background:#fcfcfa;color:#01282b}
+.barre-compacte .bouton-chercher{position:absolute;right:4px;top:4px;bottom:4px;aspect-ratio:1;min-height:0!important;min-width:36px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px!important;background:#ff706b;color:#fff}
+.barre-compacte .bouton-chercher .loupe{display:block}
+.barre-compacte .bouton-chercher .txt-chercher{display:none}
+.accueil-v2 .entree input{border-radius:999px!important;padding:0 18px!important}
+@media (max-width:599px){.accueil-v2 .entree input{padding-right:56px!important}}
